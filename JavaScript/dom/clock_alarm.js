@@ -1,24 +1,49 @@
-export default function clock(btnClock){
-    const d = document;
+const d = document;
+
+export function clock(clock, btnPlay, btnStop){
+    let clockTempo;
 
     d.addEventListener("click", (e) => {
-        if(e.target.matches(btnClock)){
-            console.log("inicio")
-            const $articleClock = d.getElementById("clock"),
-                $clock = d.createElement("h3");
+        if(e.target.matches(btnPlay)){
 
-            $clock.setAttribute("id", "display-clock");
-
-            $articleClock.insertBefore($clock, $articleClock.children[1]);
-
-            setInterval(()=>{
-                let time = (new Date(Date.now()));
-                $clock.textContent = time.toLocaleTimeString("es-MX")
+            clockTempo = setInterval(()=>{
+                let time = new Date().toLocaleTimeString();
+                d.querySelector(clock).innerHTML = `<h3>${time}</h3>`
             }, 1000);
 
-        }else{
-            console.log("no")
+            e.target.disabled = true;
+        }
+        
+
+        if(e.target.matches(btnStop)){
+            
+            clearInterval(clockTempo);
+
+            d.querySelector(clock).innerHTML = null;
+
+            d.querySelector(btnPlay).disabled = false;
         }
     })
 }
 
+export function alarm(audioTag, btnAlarmPlay, btnAlarmStop){
+
+    d.addEventListener("click", (e) => {
+        
+        const audio = d.querySelector(audioTag);
+
+        if(e.target.matches(btnAlarmPlay)){
+
+            audio.load();
+            audio.play();
+            d.querySelector("#start-alarm").disabled = true;
+
+        }
+
+        if(e.target.matches(btnAlarmStop)){
+
+            audio.pause();
+            d.querySelector("#start-alarm").disabled = false;
+        }
+    })
+}
